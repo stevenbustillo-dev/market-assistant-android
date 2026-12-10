@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:name=".MarketAssistantApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MarketAssistant">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MarketAssistant"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- adb shell 'am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "http://www.market-assistant.com" -p com.stevenbustillo.dev.market_assistant' -->
+            <intent-filter
+                android:autoVerify="true"
+                android:label="@string/filter_view_http">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="www.market-assistant.com"
+                    android:scheme="http" />
+            </intent-filter>
+
+            <intent-filter
+                android:autoVerify="true"
+                android:label="@string/filter_view_http">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="www.market-assistant.com"
+                    android:scheme="https" />
+            </intent-filter>
+
+            <!-- adb shell 'am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "market-assistant://" -p com.stevenbustillo.dev.market_assistant' -->
+            <intent-filter android:label="@string/filter_view_scheme">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="*"
+                    android:scheme="market-assistant" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

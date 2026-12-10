@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Market Assistant</string>
+    <string name="filter_view_http">Filter View by HTTP</string>
+    <string name="filter_view_https">Filter View by HTTPS</string>
+    <string name="filter_view_scheme">Filter View by Scheme</string>
+</resources>
