@@ -1,8 +1,5 @@
 package market_assistant.modules.onboarding.ui.navigation
 
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
@@ -12,7 +9,7 @@ import androidx.navigation3.ui.NavDisplay
 import market_assistant.modules.onboarding.ui.views.WelcomeView
 
 @Composable
-fun OnboardingNavigation(onGetStartedPress: () -> Unit) {
+fun OnboardingNavigation(onFinishOnboarding: () -> Unit) {
     val backStack = rememberNavBackStack(OnboardingEntry.WelcomeEntry)
 
     NavDisplay(
@@ -26,13 +23,9 @@ fun OnboardingNavigation(onGetStartedPress: () -> Unit) {
             // view model store decorator
             rememberViewModelStoreNavEntryDecorator(),
         ),
-        transitionSpec = {
-            slideInHorizontally(initialOffsetX = { it }) togetherWith slideOutHorizontally(
-                targetOffsetX = { -it })
-        },
         entryProvider = entryProvider {
             entry<OnboardingEntry.WelcomeEntry> {
-                WelcomeView(onGetStartedPress = onGetStartedPress)
+                WelcomeView(onGetStartedPress = onFinishOnboarding)
             }
         },
     )

@@ -40,7 +40,7 @@ fun MarketAssistantNavigation() {
         },
         entryProvider = entryProvider {
             entry<AppEntry.OnboardingEntry> {
-                OnboardingNavigation(onGetStartedPress = {
+                OnboardingNavigation(onFinishOnboarding = {
                     backStack.clear()
                     backStack.add(AppEntry.CalculatorEntry)
                 })
