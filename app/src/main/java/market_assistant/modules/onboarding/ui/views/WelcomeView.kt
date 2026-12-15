@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,12 +18,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import market_assistant.R
 import ui.theme.Priority
 import ui.theme.Size
 import ui.theme.Spacing
 import ui.theme.Theme
+import ui.theme.Typography
 import ui.widgets.Icon
+import ui.widgets.Label
 
 @Composable
 fun WelcomeView(onGetStartedPress: () -> Unit) {
@@ -76,16 +78,29 @@ fun WelcomeView(onGetStartedPress: () -> Unit) {
 
                 Spacer(modifier = Modifier.height(Theme.getSpacing(Spacing.MD)))
 
-                Text("Title")
+                Label(
+                    text = "Asistente de Compras",
+                    modifier = Modifier.fillMaxWidth(),
+                    typography = Typography.SUB_TITLE,
+                    align = TextAlign.Center,
+                )
 
                 Spacer(modifier = Modifier.height(Theme.getSpacing(Spacing.XS)))
 
-                Text("Subtitle")
+                Label(
+                    text = "Obten ayuda en tu estrategia de compras y descubre las mejores ofertas.",
+                    modifier = Modifier.fillMaxWidth(),
+                    align = TextAlign.Center,
+                )
 
                 Spacer(modifier = Modifier.weight(2f))
 
                 Button(onClick = onGetStartedPress, modifier = Modifier.fillMaxWidth()) {
-                    Text("Continue!")
+                    Label(
+                        text = "¡Empecemos!",
+                        typography = Typography.CAPTION,
+                        align = TextAlign.Center,
+                    )
                 }
             }
         }
