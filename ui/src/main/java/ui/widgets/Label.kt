@@ -31,18 +31,18 @@ fun Label(
         if (disabled) colors.foregroundDisabled else colors.foreground
     }
 
-    val fontValues = Theme.getTypography(typography)
+    val font = Theme.getTypography(typography)
 
     Text(
         text = text,
         modifier = modifier,
         color = color,
-        fontFamily = fontValues.family,
-        fontSize = fontValues.size,
-        lineHeight = fontValues.line,
-        fontWeight = fontValues.weight,
-        fontStyle = fontValues.style,
-        letterSpacing = fontValues.spacing,
+        fontFamily = font.family,
+        fontSize = font.size,
+        lineHeight = font.line,
+        fontWeight = font.weight,
+        fontStyle = font.style,
+        letterSpacing = font.spacing,
         textAlign = align,
         minLines = minLines,
         maxLines = maxLines,

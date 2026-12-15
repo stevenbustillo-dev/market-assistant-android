@@ -99,7 +99,7 @@ enum class Spacing { NONE, XS, SM, MD, LG, XL, }
 
 enum class Size { XS, SM, MD, LG, XL, XL2, XL3, XL4, XL5, XL6, }
 
-enum class Shadow { NONE, XS, SM, MD, LG, XL, XL2, }
+enum class Shadow { NONE, XS, SM, MD, LG, XL, }
 
 data class ShadowSize(val offsetX: Dp, val offsetY: Dp, val blur: Dp, val spread: Dp)
 
@@ -238,8 +238,15 @@ fun Theme(
 
 @Composable
 fun Modifier.dropShadows(
-    shape: Shape, shadow: Shadow, color: Color, blendMode: BlendMode = BlendMode.SrcOver
+    shape: Shape,
+    shadow: Shadow,
+    color: Color,
+    blendMode: BlendMode = BlendMode.SrcOver,
+    disabled: Boolean = false
 ): Modifier {
+    if (disabled) {
+        return this
+    }
     val layers = Theme.getShadow(shadow)
     if (layers.isEmpty()) {
         return this

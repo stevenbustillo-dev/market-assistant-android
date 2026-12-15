@@ -3,4 +3,8 @@
     <string name="filter_view_http">Filter View by HTTP</string>
     <string name="filter_view_https">Filter View by HTTPS</string>
     <string name="filter_view_scheme">Filter View by Scheme</string>
+
+    <!-- Onboarding Welcome View -->
+    <string name="onboarding_welcome_description">Get help with your purchasing strategy and discover the best deals.</string>
+    <string name="onboarding_welcome_action_get_started">Let\'s get started!</string>
 </resources>

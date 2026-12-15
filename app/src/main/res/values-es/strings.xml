@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Asistente de mercado</string>
+    <string name="filter_view_http">Filtrar Vista por HTTP</string>
+    <string name="filter_view_https">Filtrar Vista por HTTPS</string>
+    <string name="filter_view_scheme">Filtrar Vista por Esquema</string>
+
+    <!-- Onboarding Welcome View -->
+    <string name="onboarding_welcome_description">Obten ayuda en tu estrategia de compras y descubre las mejores ofertas.</string>
+    <string name="onboarding_welcome_action_get_started">¡Empecemos!</string>
+</resources>
