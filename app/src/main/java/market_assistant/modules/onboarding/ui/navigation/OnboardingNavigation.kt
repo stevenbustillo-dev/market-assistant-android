@@ -25,7 +25,7 @@ fun OnboardingNavigation(onFinishOnboarding: () -> Unit) {
         ),
         entryProvider = entryProvider {
             entry<OnboardingEntry.WelcomeEntry> {
-                WelcomeView(onGetStartedPress = onFinishOnboarding)
+                WelcomeView(onGetStart = onFinishOnboarding)
             }
         },
     )

@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import market_assistant.modules.calculator.ui.navigation.CalculatorNavigation
 import market_assistant.modules.onboarding.ui.navigation.OnboardingNavigation
 
 @Composable
@@ -27,16 +28,25 @@ fun MarketAssistantNavigation() {
             rememberViewModelStoreNavEntryDecorator(),
         ),
         transitionSpec = {
-            slideInHorizontally(initialOffsetX = { it }) togetherWith slideOutHorizontally(
-                targetOffsetX = { -it })
+            slideInHorizontally(
+                initialOffsetX = { it },
+            ) togetherWith slideOutHorizontally(
+                targetOffsetX = { -it },
+            )
         },
         popTransitionSpec = {
-            slideInHorizontally(initialOffsetX = { -it }) togetherWith slideOutHorizontally(
-                targetOffsetX = { it })
+            slideInHorizontally(
+                initialOffsetX = { -it },
+            ) togetherWith slideOutHorizontally(
+                targetOffsetX = { it },
+            )
         },
         predictivePopTransitionSpec = {
-            slideInHorizontally(initialOffsetX = { -it }) togetherWith slideOutHorizontally(
-                targetOffsetX = { it })
+            slideInHorizontally(
+                initialOffsetX = { -it },
+            ) togetherWith slideOutHorizontally(
+                targetOffsetX = { it },
+            )
         },
         entryProvider = entryProvider {
             entry<AppEntry.OnboardingEntry> {
@@ -45,7 +55,9 @@ fun MarketAssistantNavigation() {
                     backStack.add(AppEntry.CalculatorEntry)
                 })
             }
-            entry<AppEntry.CalculatorEntry> {}
+            entry<AppEntry.CalculatorEntry> {
+                CalculatorNavigation()
+            }
         },
     )
 }

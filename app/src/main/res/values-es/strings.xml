@@ -6,5 +6,12 @@
 
     <!-- Onboarding Welcome View -->
     <string name="onboarding_welcome_description">Obten ayuda en tu estrategia de compras y descubre las mejores ofertas.</string>
-    <string name="onboarding_welcome_action_get_started">¡Empecemos!</string>
+    <string name="onboarding_welcome_action_get_start">¡Empecemos!</string>
+
+    <!-- Calculator Comparison View -->
+    <string name="calculator_comparison_title">Calculadora</string>
+    <string name="calculator_comparison_action_add_product">¡Agregar producto!</string>
+
+    <!-- Calculator Product Form View -->
+    <string name="calculator_product_form_add_title">Agregando producto</string>
 </resources>

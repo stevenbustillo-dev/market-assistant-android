@@ -31,7 +31,7 @@ import ui.widgets.Icon
 import ui.widgets.Label
 
 @Composable
-fun WelcomeView(onGetStartedPress: () -> Unit) {
+fun WelcomeView(onGetStart: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -98,14 +98,14 @@ fun WelcomeView(onGetStartedPress: () -> Unit) {
                 Spacer(modifier = Modifier.weight(2f))
 
                 Button(
-                    onClick = onGetStartedPress,
+                    onClick = onGetStart,
                     modifier = Modifier.fillMaxWidth(),
                     priority = Priority.PRIMARY,
                     vertical = Spacing.MD,
                     radius = Radius.XL,
                 ) {
                     Label(
-                        text = stringResource(R.string.onboarding_welcome_action_get_started),
+                        text = stringResource(R.string.onboarding_welcome_action_get_start),
                         typography = Typography.CAPTION,
                         align = TextAlign.Center,
                     )
