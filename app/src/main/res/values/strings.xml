@@ -9,7 +9,9 @@
     <string name="onboarding_welcome_action_get_start">Let\'s get started!</string>
 
     <!-- Calculator Comparison View -->
-    <string name="calculator_comparison_title">Calculator</string>
+    <string name="calculator_comparison_header">Calculator</string>
+    <string name="calculator_comparison_title">Add products</string>
+    <string name="calculator_comparison_description">Add products to the calculator to compare prices.</string>
     <string name="calculator_comparison_action_add_product">Add product!</string>
 
     <!-- Calculator Product Form View -->
