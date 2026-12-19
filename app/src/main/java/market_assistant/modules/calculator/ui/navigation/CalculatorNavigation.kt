@@ -4,17 +4,30 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import market_assistant.modules.calculator.ui.view_models.CalculatorViewModel
 import market_assistant.modules.calculator.ui.views.ComparisonView
 import market_assistant.modules.calculator.ui.views.ProductFormView
 
 @Composable
-fun CalculatorNavigation() {
+fun CalculatorNavigation(viewModel: CalculatorViewModel = hiltViewModel()) {
     val backStack = rememberNavBackStack(CalculatorEntry.ComparisonEntry)
+
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    // val scope = rememberCoroutineScope()
+
+    LaunchedEffect(Unit) {
+        viewModel.getCalculatorProducts()
+    }
 
     NavDisplay(
         backStack = backStack,
@@ -50,10 +63,17 @@ fun CalculatorNavigation() {
         },
         entryProvider = entryProvider {
             entry<CalculatorEntry.ComparisonEntry> {
-                ComparisonView(onAddProduct = { backStack.add(CalculatorEntry.ProductFormEntry()) })
+                ComparisonView(
+                    onAddProduct = { backStack.add(CalculatorEntry.ProductFormEntry()) },
+                    products = uiState.products,
+                    loading = uiState.loading,
+                )
             }
             entry<CalculatorEntry.ProductFormEntry> {
-                ProductFormView(onBack = { backStack.removeLastOrNull() })
+                ProductFormView(
+                    productIndex = it.productIndex,
+                    onBack = { backStack.removeLastOrNull() },
+                )
             }
         },
     )

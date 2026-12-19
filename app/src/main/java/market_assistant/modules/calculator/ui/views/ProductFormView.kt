@@ -24,7 +24,7 @@ import ui.theme.Theme
 import ui.widgets.Header
 
 @Composable
-fun ProductFormView(onBack: () -> Unit) {
+fun ProductFormView(productIndex: Int?, onBack: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()

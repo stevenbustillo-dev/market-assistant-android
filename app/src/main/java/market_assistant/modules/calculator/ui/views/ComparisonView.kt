@@ -15,9 +15,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import market_assistant.R
+import market_assistant.modules.calculator.domain.Product
 import ui.theme.Priority
 import ui.theme.Radius
 import ui.theme.Spacing
@@ -28,7 +30,7 @@ import ui.widgets.Header
 import ui.widgets.Label
 
 @Composable
-fun ComparisonView(onAddProduct: () -> Unit) {
+fun ComparisonView(onAddProduct: () -> Unit, products: List<Product>, loading: Boolean) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -62,11 +64,14 @@ fun ComparisonView(onAddProduct: () -> Unit) {
                     title = stringResource(R.string.calculator_comparison_title),
                     priority = Priority.PRIMARY,
                     topOffset = paddingValues.calculateTopPadding(),
+                    trailing = if (loading) painterResource(R.drawable.update_24px) else null,
                 )
 
                 Column(
                     modifier = Modifier.padding(Theme.getSpacing(Spacing.LG)),
                 ) {
+                    if (products.isEmpty()) InitialState() else CalculableState()
+
                     Spacer(modifier = Modifier.weight(1f))
 
                     Button(
@@ -86,4 +91,14 @@ fun ComparisonView(onAddProduct: () -> Unit) {
             }
         }
     }
+}
+
+@Composable
+private fun InitialState() {
+    Label("Initial State!")
+}
+
+@Composable
+private fun CalculableState() {
+    Label("Calculable State!")
 }
