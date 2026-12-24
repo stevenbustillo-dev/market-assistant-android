@@ -1,6 +1,7 @@
 package market_assistant.modules.calculator.ui.views
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -21,6 +22,7 @@ import market_assistant.R
 import ui.theme.Priority
 import ui.theme.Spacing
 import ui.theme.Theme
+import ui.widgets.Field
 import ui.widgets.Header
 
 @Composable
@@ -64,7 +66,18 @@ fun ProductFormView(productIndex: Int?, onBack: () -> Unit) {
 
                 Column(
                     modifier = Modifier.padding(Theme.getSpacing(Spacing.LG)),
+                    verticalArrangement = Arrangement.spacedBy(Theme.getSpacing(Spacing.LG)),
                 ) {
+                    Field(
+                        priority = Priority.PRIMARY,
+                        leading = painterResource(R.drawable.drive_file_rename_24px),
+                    )
+
+                    Field(
+                        priority = Priority.PRIMARY,
+                        leading = painterResource(R.drawable.package_2_24px),
+                    )
+
                     Spacer(modifier = Modifier.weight(1f))
                 }
             }

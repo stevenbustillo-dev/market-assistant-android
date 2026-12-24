@@ -1,8 +1,9 @@
 package ui.widgets
 
-import androidx.compose.material3.Text
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import ui.theme.Priority
@@ -33,17 +34,19 @@ fun Label(
 
     val font = Theme.getTypography(typography)
 
-    Text(
+    BasicText(
         text = text,
         modifier = modifier,
-        color = color,
-        fontFamily = font.family,
-        fontSize = font.size,
-        lineHeight = font.line,
-        fontWeight = font.weight,
-        fontStyle = font.style,
-        letterSpacing = font.spacing,
-        textAlign = align,
+        style = TextStyle(
+            color = color,
+            fontFamily = font.family,
+            fontSize = font.size,
+            lineHeight = font.line,
+            fontWeight = font.weight,
+            fontStyle = font.style,
+            letterSpacing = font.spacing,
+            textAlign = align,
+        ),
         minLines = minLines,
         maxLines = maxLines,
         overflow = overflow,
