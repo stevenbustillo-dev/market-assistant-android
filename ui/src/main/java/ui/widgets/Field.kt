@@ -2,6 +2,7 @@ package ui.widgets
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -29,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import ui.theme.Border
@@ -46,6 +48,7 @@ fun Field(
     modifier: Modifier = Modifier,
     placeholder: String? = null,
     state: TextFieldState = rememberTextFieldState(initialText = ""),
+    onClick: (() -> Unit)? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
@@ -80,7 +83,7 @@ fun Field(
         keyboardOptions = keyboardOptions,
         inputTransformation = inputTransformation,
         outputTransformation = outputTransformation,
-        readOnly = readOnly,
+        readOnly = readOnly || onClick != null,
         enabled = !disabled,
         textStyle = TextStyle(
             color = if (disabled) neutralColors.foregroundDisabled else neutralColors.foreground,
@@ -92,12 +95,11 @@ fun Field(
             letterSpacing = font.spacing,
             textAlign = TextAlign.Start,
         ),
-        lineLimits =
-            if (maxLines == 1) TextFieldLineLimits.SingleLine
-            else TextFieldLineLimits.MultiLine(
-                minHeightInLines = 1,
-                maxHeightInLines = maxLines,
-            ),
+        lineLimits = if (maxLines == 1) TextFieldLineLimits.SingleLine
+        else TextFieldLineLimits.MultiLine(
+            minHeightInLines = 1,
+            maxHeightInLines = maxLines,
+        ),
         cursorBrush = SolidColor(value = colors.accent),
         decorator = { innerTextField ->
             Row(
@@ -110,6 +112,14 @@ fun Field(
                         disabled = disabled || alpha,
                     )
                     .clip(shape)
+                    .then(
+                        other = if (onClick == null) Modifier else Modifier.clickable(
+                            enabled = !disabled,
+                            role = Role.Button,
+                            interactionSource = interactionSource,
+                            onClick = onClick,
+                        )
+                    )
                     .background(
                         color = when {
                             alpha -> if (disabled) colors.background else colors.surface
@@ -143,7 +153,7 @@ fun Field(
                                         else -> 1f
                                     },
                                 ),
-                                shape = shape
+                                shape = shape,
                             )
                         }
                     )
@@ -169,8 +179,7 @@ fun Field(
                         .weight(1f)
                         .heightIn(min = with(receiver = LocalDensity.current) {
                             font.line.toDp()
-                        }),
-                    contentAlignment = Alignment.CenterStart
+                        }), contentAlignment = Alignment.CenterStart
                 ) {
                     if (state.text.isEmpty() && !placeholder.isNullOrEmpty()) Label(
                         modifier = Modifier.alpha(0.75f),
