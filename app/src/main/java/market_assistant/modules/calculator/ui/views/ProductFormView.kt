@@ -25,6 +25,7 @@ import ui.theme.Priority
 import ui.theme.Spacing
 import ui.theme.Theme
 import ui.transformers.DecimalInputTransformation
+import ui.transformers.MaskInputTransformation
 import ui.widgets.Field
 import ui.widgets.Header
 
@@ -74,6 +75,7 @@ fun ProductFormView(productIndex: Int?, onBack: () -> Unit) {
                     Field(
                         priority = Priority.PRIMARY,
                         leading = painterResource(R.drawable.drive_file_rename_24px),
+                        inputTransformation = MaskInputTransformation(pattern = "###-######-####A"),
                     )
 
                     Field(
