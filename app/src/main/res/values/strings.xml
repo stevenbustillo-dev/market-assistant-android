@@ -16,4 +16,7 @@
 
     <!-- Calculator Product Form View -->
     <string name="calculator_product_form_add_title">Adding product</string>
+    <string name="calculator_product_form_product_name_title">Product name</string>
+    <string name="calculator_product_form_product_name_placeholder">description or distinctive</string>
+    <string name="calculator_product_form_product_name_required">product name is required</string>
 </resources>

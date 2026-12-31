@@ -25,8 +25,8 @@ import ui.theme.Priority
 import ui.theme.Spacing
 import ui.theme.Theme
 import ui.transformers.DecimalInputTransformation
-import ui.transformers.MaskInputTransformation
 import ui.widgets.Field
+import ui.widgets.FieldLayout
 import ui.widgets.Header
 
 @Composable
@@ -72,18 +72,29 @@ fun ProductFormView(productIndex: Int?, onBack: () -> Unit) {
                     modifier = Modifier.padding(Theme.getSpacing(Spacing.LG)),
                     verticalArrangement = Arrangement.spacedBy(Theme.getSpacing(Spacing.LG)),
                 ) {
-                    Field(
+                    FieldLayout(
                         priority = Priority.PRIMARY,
-                        leading = painterResource(R.drawable.drive_file_rename_24px),
-                        inputTransformation = MaskInputTransformation(pattern = "###-######-####A"),
-                    )
+                        title = stringResource(R.string.calculator_product_form_product_name_title),
+                        hint = stringResource(R.string.calculator_product_form_product_name_required),
+                        hasError = true,
+                        counterValue = 0,
+                        counterLimit = 20,
+                    ) {
+                        Field(
+                            placeholder = stringResource(R.string.calculator_product_form_product_name_placeholder),
+                            priority = Priority.PRIMARY,
+                            leading = painterResource(R.drawable.drive_file_rename_24px),
+                        )
+                    }
 
-                    Field(
-                        priority = Priority.PRIMARY,
-                        leading = painterResource(R.drawable.package_2_24px),
-                        inputTransformation = DecimalInputTransformation(integerDigits = 2),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.DecimalSigned),
-                    )
+                    FieldLayout(priority = Priority.PRIMARY) {
+                        Field(
+                            priority = Priority.PRIMARY,
+                            leading = painterResource(R.drawable.package_2_24px),
+                            inputTransformation = DecimalInputTransformation(integerDigits = 4),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        )
+                    }
 
                     Spacer(modifier = Modifier.weight(1f))
                 }
